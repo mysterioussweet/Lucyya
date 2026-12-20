@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21152f">
+<title>Lucyya — Sakura Lavender Dream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#21152f; --panel:rgba(52,35,67,.66); --panel2:rgba(76,49,91,.48);
+  --pink:#f6b9dc; --lav:#c5a2f2; --pale:#fff0fa; --muted:#d5c2df;
+  --line:rgba(245,204,239,.24); --shadow:0 18px 55px rgba(10,4,20,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--pale);font-family:Nunito,sans-serif;
+ background:radial-gradient(ellipse at 12% 8%,#76528f 0,transparent 35%),
+ radial-gradient(ellipse at 88% 65%,#80517e 0,transparent 38%),
+ linear-gradient(145deg,#170f23,#34213f 48%,#21152f);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.6;
+ background-image:radial-gradient(1px 1px at 10% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 30% 70%,#eadbff 99%,transparent),radial-gradient(1px 1px at 64% 24%,#fff 99%,transparent),radial-gradient(2px 2px at 85% 55%,#f8d8f1 99%,transparent),radial-gradient(1px 1px at 48% 90%,#fff 99%,transparent);
+ background-size:280px 230px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.95;filter:brightness(1.4)}}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petal{position:absolute;top:-30px;width:11px;height:17px;border-radius:90% 10% 90% 10%;background:linear-gradient(135deg,#ffe1f0,#d99adf);opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(620deg)}}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:30px 0 70px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;color:#dec9ea;font-size:.83rem}
+.brand{letter-spacing:.18em;text-transform:uppercase;font-weight:800;font-size:.75rem}
+.live{display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#73e3a2;box-shadow:0 0 12px #73e3a2}
+.hero{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(135deg,rgba(76,49,91,.58),rgba(30,20,43,.5));backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.avatar-col{text-align:center}
+.avatar{width:142px;height:142px;border-radius:50%;margin:0 auto 15px;display:grid;place-items:center;font-size:4rem;border:3px solid #f6c6e5;background:radial-gradient(circle at 35% 25%,#e8b6e2,#74558c 55%,#32203e);box-shadow:0 0 18px #e8aee0,0 0 42px #a77bca88;animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 28px #ffd2ed,0 0 55px #b99bf7aa}}
+.side-actions{display:grid;gap:8px}
+.pill{border:1px solid var(--line);background:linear-gradient(135deg,#79548b99,#3d2a5099);padding:9px 14px;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s}
+.pill:hover,.tab:hover{transform:translateY(-2px);box-shadow:0 0 18px #d49cdb55;background:#986ca9aa}
+.profile-main h1{font:700 clamp(4rem,9vw,6.4rem)/.85 Corinthia,cursive;margin:0 0 10px;color:#ffe1f2;text-shadow:0 0 18px #e6a8dc88}
+.subline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#d9c6e4;font-size:.82rem}
+.tag{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#ffffff0c}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 18px}
+.metric{background:#ffffff0a;border:1px solid #ffffff16;border-radius:16px;padding:12px}
+.metric b{display:block;font-size:1.2rem;color:#fff}
+.metric span{font-size:.75rem;color:var(--muted)}
+.level-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;font-weight:800}
+.track{height:12px;border-radius:30px;background:#1b1328;border:1px solid #c9a6e055;overflow:hidden}
+.fill{height:100%;width:38%;border-radius:30px;background:linear-gradient(90deg,#e5a9e8,#b99bf7,#ffc9e7);box-shadow:0 0 15px #d9a8ee;animation:load 1.4s ease-out}
+@keyframes load{from{width:0}to{width:38%}}
+.level-note{text-align:center;color:#cdb9d9;font-size:.75rem;margin-top:7px}
+.section{margin-top:24px;padding:22px 24px;border-radius:25px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(16px);box-shadow:0 12px 35px #0c061b44;transition:transform .35s,background .35s,border-color .35s}
+.section:hover{transform:translateY(-3px);background:rgba(76,49,91,.58);border-color:#f4c7e866}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px;font:600 1.7rem 'Cormorant Garamond',serif;color:#ffdaef}
+.section-title small{font:600 .75rem Nunito;color:#d5c2df}
+.empty{text-align:center;padding:28px 10px;color:#d8c6e2}
+.empty .star{font-size:2rem;color:#d6b4f2;display:block;margin-bottom:8px}
+.empty p{margin:5px 0;font-size:.86rem}
+.text-link{color:#ffd4eb;text-decoration:underline;text-underline-offset:4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:#ffffff0b;transition:.25s}
+.tab.active{background:linear-gradient(135deg,#a875b2,#654875);border-color:#f4c8eb}
+.reading{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.book{min-width:0}
+.cover{aspect-ratio:3/4;border-radius:12px;border:1px solid #f3d0ed66;display:grid;place-items:center;text-align:center;padding:8px;font:600 1rem 'Cormorant Garamond',serif;color:#fff4fc;box-shadow:0 8px 20px #10091d66;transition:transform .3s,filter .3s}
+.book:hover .cover{transform:translateY(-5px) rotate(-1deg);filter:brightness(1.13)}
+.cover:nth-child(1){background:linear-gradient(145deg,#e7b0c8,#65517f)}
+.book:nth-child(2) .cover{background:linear-gradient(145deg,#9ab5df,#35466f)}
+.book:nth-child(3) .cover{background:linear-gradient(145deg,#d4b0c9,#805a83)}
+.book:nth-child(4) .cover{background:linear-gradient(145deg,#8b9aaf,#39435f)}
+.book:nth-child(5) .cover{background:linear-gradient(145deg,#d7b68e,#75516d)}
+.book-name{font-size:.72rem;color:#e5d6ec;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.statrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff12;color:#e9dff0;font-size:.88rem}
+.achievements{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.achievement{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid #ffffff17;border-radius:15px;background:#ffffff08}
+.achievement .ico{font-size:1.35rem}
+.achievement b{display:block;font-size:.85rem}
+.achievement small{color:#cbb9d7}
+footer{text-align:center;color:#bda9ca;font-size:.75rem;margin-top:28px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#4c355e;border:1px solid var(--line);padding:11px 17px;border-radius:999px;transition:.3s;z-index:10;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){
+ .wrap{width:min(100% - 22px,560px);padding-top:18px}
+ .hero{grid-template-columns:1fr;padding:20px;gap:20px}
+ .avatar{width:118px;height:118px}
+ .side-actions{grid-template-columns:repeat(3,1fr)}
+ .side-actions .pill{padding:9px 5px;font-size:.75rem}
+ .profile-main{text-align:center}
+ .profile-main h1{font-size:4.8rem}
+ .subline{justify-content:center}
+ .metrics{grid-template-columns:repeat(2,1fr);text-align:left}
+ .section{padding:18px 15px}
+ .reading{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stats,.achievements{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="topline"><div class="brand">✦ Lunar diary</div><div class="live"><span class="dot"></span> Online</div></div>
+
+  <header class="hero">
+    <aside class="avatar-col">
+      <div class="avatar" aria-label="Avatar ilustrasi">🌸</div>
+      <div class="side-actions">
+        <button class="pill" data-toast="Area edit profil contoh">Edit Profil</button>
+        <button class="pill" data-toast="Pengaturan desain contoh">Desain</button>
+        <button class="pill" data-toast="Fitur pesan contoh">Pesan</button>
+        <button class="pill" data-toast="Daftar teman contoh">Teman</button>
+        <button class="pill" data-toast="Quest contoh">Quest (2)</button>
+      </div>
+    </aside>
+
+    <div class="profile-main">
+      <h1>Lucyya</h1>
+      <div class="subline"><span class="tag">✧ Guild Member</span><span class="tag">✦ Settled In</span></div>
+      <div class="metrics">
+        <div class="metric"><b>⭐ 4</b><span>Level Pengguna</span></div>
+        <div class="metric"><b>▶ 57</b><span>Episode Ditonton</span></div>
+        <div class="metric"><b>▢ 0</b><span>Komentar</span></div>
+        <div class="metric"><b>♧ 2</b><span>Teman</span></div>
+      </div>
+      <div class="level-head"><span>✧ Level 4</span><span>38 / 100 XP</span></div>
+      <div class="track"><div class="fill"></div></div>
+      <div class="level-note">62 XP lagi ke level 5</div>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title"><span>☆ Showcase Hero</span><small>✎ Edit</small></h2>
+    <div class="empty"><span class="star">☆</span><p>Kamu belum punya hero gachа!</p><p>Coba beruntungmu dan summon beberapa hero</p><a class="text-link" href="#favorit">Buka Gacha</a></div>
+  </section>
+
+  <section class="section" id="favorit">
+    <h2 class="section-title"><span>♡ Favorit</span><small>✎ Edit</small></h2>
+    <div class="tabs" role="tablist" aria-label="Kategori favorit">
+      <button class="tab active" role="tab" aria-selected="true" data-category="Anime">♧ Anime</button>
+      <button class="tab" role="tab" aria-selected="false" data-category="Manga">▤ Manga</button>
+      <button class="tab" role="tab" aria-selected="false" data-category="Novel">▧ Novel</button>
+      <button class="tab" role="tab" aria-selected="false" data-category="Karakter">♙ Karakter</button>
+    </div>
+    <div class="empty" id="favorite-message"><p>Belum ada apa-apa di sini.</p><p>Pilih hingga 36 lewat Edit.</p></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title"><span>✧ Paling Sering Dibaca</span><small>Jelajahi untukmu</small></h2>
+    <p style="color:#d5c2df;font-size:.82rem;margin-top:-8px">Dari 0 judul yang dibaca. Hanya kamu yang melihat ini.</p>
+    <div class="stats">
+      <div>
+        <div class="statrow"><span>Drama</span><span>20%</span></div>
+        <div class="track"><div class="fill" style="width:20%"></div></div>
+        <div class="statrow"><span>Historical</span><span>20%</span></div>
+        <div class="track"><div class="fill" style="width:20%"></div></div>
+        <div class="statrow"><span>Fantasy</span><span>20%</span></div>
+        <div class="track"><div class="fill" style="width:20%"></div></div>
+      </div>
+      <div>
+        <div class="statrow"><span>Shoujo</span><span>20%</span></div>
+        <div class="track"><div class="fill" style="width:20%"></div></div>
+        <div class="statrow"><span>Romance</span><span>20%</span></div>
+        <div class="track"><div class="fill" style="width:20%"></div></div>
+      </div>
+    </div>
+    <h3 style="font:600 1.3rem 'Cormorant Garamond';margin:22px 0 12px;color:#f8d5ec">Dipilih untukmu</h3>
+    <div class="reading">
+      <div class="book"><div class="cover">The<br>Garden<br>Letters</div><div class="book-name">The Garden Letters</div></div>
+      <div class="book"><div class="cover">From<br>Memory</div><div class="book-name">From Memory</div></div>
+      <div class="book"><div class="cover">Maiden<br>of the<br>Moon</div><div class="book-name">Maiden of the Moon</div></div>
+      <div class="book"><div class="cover">Bloom<br>of<br>Venus</div><div class="book-name">Bloom of Venus</div></div>
+      <div class="book"><div class="cover">Cierra</div><div class="book-name">Cierra</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title"><span>⌁ Riwayat Aktivitas</span><small>Last year ▾</small></h2>
+    <div class="empty"><span class="star">☾</span><p>Jejak aktivitasmu akan muncul di sini.</p></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title"><span>♙ Statistik Singkat</span></h2>
+    <div class="stats">
+      <div><div class="statrow"><span>Level</span><b>4</b></div><div class="statrow"><span>Episode</span><b>57</b></div></div>
+      <div><div class="statrow"><span>Komentar</span><b>0</b></div><div class="statrow"><span>Teman</span><b>2</b></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title"><span>♧ Pencapaian</span><small>2 / 125</small></h2>
+    <div class="achievements">
+      <div class="achievement"><span class="ico">🚀</span><div><b>Mulai</b><small>Selamat datang di komunitas!</small></div></div>
+      <div class="achievement"><span class="ico">🌱</span><div><b>Settled In</b><small>Member for 1 month</small></div></div>
+    </div>
+  </section>
+  <footer>Made with ✦ and sakura petals · Lucyya's little corner</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const petalLayer=document.getElementById('petals');
+for(let i=0;i<22;i++){
+ const p=document.createElement('span');p.className='petal';
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDuration=(12+Math.random()*17)+'s';
+ p.style.animationDelay=(-Math.random()*24)+'s';
+ p.style.setProperty('--drift',(Math.random()*180-90)+'px');
+ p.style.opacity=(.25+Math.random()*.55).toFixed(2);
+ petalLayer.appendChild(p);
+}
+const toast=document.getElementById('toast');let toastTimer;
+document.querySelectorAll('[data-toast]').forEach(btn=>btn.addEventListener('click',()=>{
+ toast.textContent=btn.dataset.toast+' — ini tombol demo.';
+ toast.classList.add('show');clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove('show'),2100);
+}));
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});
+ tab.classList.add('active');tab.setAttribute('aria-selected','true');
+ document.getElementById('favorite-message').innerHTML='<p>Belum ada '+tab.dataset.category.toLowerCase()+' yang ditambahkan.</p><p>Kamu bisa mengisi koleksi ini nanti.</p>';
+}));
+</script>
+</body>
+</html>
